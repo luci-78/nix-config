@@ -6,9 +6,13 @@ import qs
 
 PanelWindow {
     id: statusPopup
-    implicitWidth: 200
-    implicitHeight: 200
+    implicitWidth: 256
+    implicitHeight: 32
     mask: Region {} // focus should never be given to this panel
+
+    anchors.bottom: true
+    margins.bottom: Math.round(screen.height * (1 / 3) - implicitHeight / 2)
+    exclusionMode: ExclusionMode.Ignore
 
     visible: true
     property string focused: "volume"
@@ -82,11 +86,11 @@ PanelWindow {
         border.width: 1
 
         Item {
-            implicitWidth: parent.width * 0.85
+            implicitWidth: parent.height * 0.85
             implicitHeight: parent.height * 0.85
             anchors {
-                horizontalCenter: parent.horizontalCenter
-                top: parent.top
+                verticalCenter: parent.verticalCenter
+                left: parent.left
                 margins: 4
             }
             Volume {
@@ -110,12 +114,10 @@ PanelWindow {
         Rectangle {
             id: mainBar
             anchors {
-                left: parent.left
-                right: parent.right
-                bottom: parent.bottom
-                margins: 16
+                fill: parent
+                margins: 12
+                leftMargin: parent.height * 0.85 + 12
             }
-            implicitHeight: 8
             color: Theme.overlay0
             Rectangle {
                 anchors.fill: parent

@@ -10,7 +10,7 @@ Item {
     component ConfiguredShapePath: ShapePath {
         strokeColor: Theme.text
         fillColor: "transparent"
-        strokeWidth: 1.5
+        strokeWidth: 2
         capStyle: ShapePath.RoundCap
         joinStyle: ShapePath.RoundJoin
         property string svgPath: ""
