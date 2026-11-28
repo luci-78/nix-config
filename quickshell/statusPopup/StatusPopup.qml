@@ -6,15 +6,15 @@ import qs
 
 PanelWindow {
     id: statusPopup
-    implicitWidth: 260
-    implicitHeight: 260
+    implicitWidth: 200
+    implicitHeight: 200
     mask: Region {} // focus should never be given to this panel
 
     visible: true
-    property string focusedStatus: "volume"
+    property string focused: "volume"
 
     function show(newFocus: string) {
-        focusedStatus = newFocus
+        statusPopup.focused = newFocus
         visible = true
         visibleTimer.restart()
     }
@@ -29,23 +29,47 @@ PanelWindow {
         property real rawBrightness
         property real maxBrightness
         property real brightness: rawBrightness / maxBrightness
+        Behavior on brightness { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
         onRawBrightnessChanged: statusPopup.show("brightness")
 
-        property PwNode sink: Pipewire.defaultAudioSink
+        property real rawKbdBrightness
+        property real maxKbdBrightness
+        property real kbdBrightness: rawKbdBrightness / maxKbdBrightness
+        Behavior on kbdBrightness { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
+        onRawKbdBrightnessChanged: statusPopup.show("kbdBrightness")
+
+        readonly property PwNode sink: Pipewire.defaultAudioSink
         property real volume: sink.audio.volume
+        Behavior on volume { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
         property bool muted: sink.audio.muted
         onVolumeChanged: statusPopup.show("volume")
+        onMutedChanged: statusPopup.show("volume")
     }
 
     FileView {
         path: "/sys/class/backlight/intel_backlight/brightness"
-        watchChanges: true
-        onFileChanged: reload()
+        watchChanges: true; onFileChanged: reload()
         onLoaded: status.rawBrightness = Number(text())
     }
     FileView {
         path: "/sys/class/backlight/intel_backlight/max_brightness"
         onLoaded: status.maxBrightness = Number(text())
+    }
+
+    FileView {
+        id: kbdBrightnessFile
+        path: "/sys/class/leds/chromeos::kbd_backlight/brightness"
+        watchChanges: true; onFileChanged: reload()
+        onLoaded: status.rawKbdBrightness = Number(text())
+    }
+    // because kbd brightness is changed directly by firmware on framework, no modify events trigger for when it's changed
+    Timer {
+        interval: 200; running: true; repeat: true
+        onTriggered: kbdBrightnessFile.reload()
+    }
+    FileView {
+        path: "/sys/class/leds/chromeos::kbd_backlight/max_brightness"
+        onLoaded: status.maxKbdBrightness = Number(text())
     }
     PwObjectTracker {
         objects: status.sink ? [status.sink] : []
@@ -56,34 +80,31 @@ PanelWindow {
         color: Theme.crust
         border.color: Theme.mauve
         border.width: 1
-        Text {
-            text: `DEBUG: ${focusedStatus} ${status[focusedStatus]}`
-            color: Theme.subtext0
-        }
 
-        SVGRender {
-            property var statusSVGs: ({
-                brightness: {
-                    path: Qt.resolvedUrl("./brightness.svg"),
-                    strokeLength: 4,
-                },
-                volume: {
-                    path: Qt.resolvedUrl("./volume.svg"),
-                    strokeLength: 36.307533264160156,
-                },
-            })
-
-            path: statusSVGs[focusedStatus].path
-            strokeLength: statusSVGs[focusedStatus].strokeLength
-            strokePercentage: status[focusedStatus]
-
-            size: Qt.size(parent.width * 0.85, parent.width * 0.85)
+        Item {
+            implicitWidth: parent.width * 0.85
+            implicitHeight: parent.height * 0.85
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 top: parent.top
-                margins: 8
+                margins: 4
             }
-            stroke: Theme.text
+            Volume {
+                visible: statusPopup.focused == "volume"
+                anchors.fill: parent
+                volume: status.volume
+                muted: status.muted
+            }
+            Brightness {
+                visible: statusPopup.focused == "brightness"
+                anchors.fill: parent
+                brightness: status.brightness
+            }
+            Keyboard {
+                visible: statusPopup.focused == "kbdBrightness"
+                anchors.fill: parent
+                kbdBrightness: status.kbdBrightness
+            }
         }
 
         Rectangle {
@@ -96,17 +117,11 @@ PanelWindow {
             }
             implicitHeight: 8
             color: Theme.overlay0
-        }
-        Rectangle {
-            anchors {
-                left: parent.left
-                right: parent.right
-                bottom: parent.bottom
-                margins: 16
-                rightMargin: (mainBar.width * (1 - status[focusedStatus])) + 16
+            Rectangle {
+                anchors.fill: parent
+                anchors.rightMargin: (mainBar.width * (1 - status[statusPopup.focused]))
+                color: Theme.mauve
             }
-            implicitHeight: 8
-            color: Theme.mauve
         }
     }
 }
