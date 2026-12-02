@@ -6,7 +6,7 @@ end
 hl.bind("SUPER + Q", launch_bind("a", "kitty"))
 hl.bind("SUPER + E", launch_bind("a", "kitty -e yazi"))
 hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("hyprlauncher"), { release = true })
-hl.bind("SUPER + SHIFT + S", launch_bind("s", "hyprshot -m region --clipboard-only --silent --freeze"))
+hl.bind("SUPER + SHIFT + S", launch_bind("s", "hyprscreenshot --cursor"))
 -- TODO: cliphist SUPER + V
 -- TODO: stt SUPER + R
 

@@ -22,6 +22,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
+    # temp til its packaged on nix
+    hyprscreenshot = {
+      url = "github:hyprwm/hyprscreenshot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: { nixosConfigurations = import ./nix/nixos-configurations.nix { inherit inputs; }; };
