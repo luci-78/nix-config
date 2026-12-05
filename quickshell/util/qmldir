@@ -1,0 +1,3 @@
+module QuickshellBar.util
+singleton Theme 1.0 Theme.qml
+ConfiguredShapePath 1.0 ConfiguredShapePath.qml

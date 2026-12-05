@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import qs
+import qs.util
 
 Item {
     transform: [ Scale { xScale: width / 24; yScale: height / 24 } ]
@@ -10,15 +10,6 @@ Item {
     readonly property real innerTrim: Math.max(0.5, Math.min(1, volume + 0.5))
     readonly property real outerTrim: Math.max(0.5, Math.min(1, volume))
 
-    component ConfiguredShapePath: ShapePath {
-        strokeColor: Theme.text
-        fillColor: "transparent"
-        strokeWidth: 2
-        capStyle: ShapePath.RoundCap
-        joinStyle: ShapePath.RoundJoin
-        property string svgPath: ""
-        PathSvg { path: svgPath }
-    }
     Shape {
         preferredRendererType: Shape.CurveRenderer
         ConfiguredShapePath { svgPath: "M11,5 6,9 2,9 2,15 6,15 11,19 11,5" }

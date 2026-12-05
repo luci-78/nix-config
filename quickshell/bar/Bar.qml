@@ -2,7 +2,7 @@ import Quickshell
 import QtQuick
 import qs.bar.time
 import qs.bar.battery
-import qs
+import qs.util
 
 PanelWindow {
     anchors {

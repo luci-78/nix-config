@@ -1,21 +1,11 @@
 import QtQuick
 import QtQuick.Shapes
-import qs
+import qs.util
 
 Item {
     transform: [ Scale { xScale: width / 24; yScale: height / 24 } ]
 
     required property real kbdBrightness
-
-    component ConfiguredShapePath: ShapePath {
-        strokeColor: Theme.text
-        fillColor: "transparent"
-        strokeWidth: 2
-        capStyle: ShapePath.RoundCap
-        joinStyle: ShapePath.RoundJoin
-        property string svgPath: ""
-        PathSvg { path: svgPath }
-    }
 
     Shape {
         preferredRendererType: Shape.CurveRenderer

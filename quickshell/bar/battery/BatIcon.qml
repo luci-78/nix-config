@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import qs
+import qs.util
 
 Item {
     transform: [ Scale { xScale: width / 24; yScale: height / 24 } ]
@@ -8,15 +8,6 @@ Item {
     required property real capacity
     required property bool charging
 
-    component ConfiguredShapePath: ShapePath {
-        strokeColor: Theme.text
-        fillColor: "transparent"
-        strokeWidth: 2
-        capStyle: ShapePath.RoundCap
-        joinStyle: ShapePath.RoundJoin
-        property string svgPath: ""
-        PathSvg { path: svgPath }
-    }
     Shape {
         preferredRendererType: Shape.CurveRenderer
         ConfiguredShapePath { svgPath: "M23,13 L23,11" }

@@ -1,7 +1,7 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
-import qs
+import qs.util
 
 Row {
     spacing: 3;

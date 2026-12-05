@@ -2,7 +2,7 @@ import Quickshell
 import QtQuick
 import Quickshell.Io
 import Quickshell.Services.Pipewire
-import qs
+import qs.util
 
 PanelWindow {
     id: statusPopup

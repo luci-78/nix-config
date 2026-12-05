@@ -1,21 +1,12 @@
 import QtQuick
 import QtQuick.Shapes
-import qs
+import qs.util
 
 Item {
     transform: [ Scale { xScale: width / 24; yScale: height / 24 } ]
 
     required property real brightness
 
-    component ConfiguredShapePath: ShapePath {
-        strokeColor: Theme.text
-        fillColor: "transparent"
-        strokeWidth: 2
-        capStyle: ShapePath.RoundCap
-        joinStyle: ShapePath.RoundJoin
-        property string svgPath: ""
-        PathSvg { path: svgPath }
-    }
     Shape {
         preferredRendererType: Shape.CurveRenderer
         ConfiguredShapePath { svgPath: "M8.5,12 a3.5,3.5 0,11 0,0.00001" } // worlds worst way to draw a circle I know
