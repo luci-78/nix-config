@@ -68,7 +68,7 @@ PanelWindow {
     }
     // because kbd brightness is changed directly by firmware on framework, no modify events trigger for when it's changed
     Timer {
-        interval: 200; running: true; repeat: true
+        interval: 250; running: true; repeat: true
         onTriggered: kbdBrightnessFile.reload()
     }
     FileView {
