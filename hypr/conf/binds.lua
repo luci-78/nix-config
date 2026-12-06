@@ -48,4 +48,5 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 
 -- discord binds
 hl.bind("CTRL + SHIFT + M", hl.dsp.pass({ window = "class:discord" }))
+hl.bind("CTRL + SHIFT + O", hl.dsp.global('discord:discord-toggle-camera'))
 hl.bind("CTRL + SHIFT + P", hl.dsp.global('discord:discord-toggle-go-live-streaming'))
