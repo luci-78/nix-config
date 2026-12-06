@@ -7,13 +7,12 @@ Row {
     padding: 3
 
     property int capacity
+    property string status
     FileView {
+        id: capacityFile
         path: "/sys/class/power_supply/BAT1/capacity"
-        watchChanges: true; onFileChanged: reload()
         onLoaded: capacity = Number(text())
     }
-
-    property string status
     FileView {
         id: statusFile
         path: "/sys/class/power_supply/BAT1/status"
@@ -21,7 +20,10 @@ Row {
     }
     Timer {
         interval: 1000; running: true; repeat: true
-        onTriggered: statusFile.reload()
+        onTriggered: {
+            capacityFile.reload()
+            statusFile.reload()
+        }
     }
 
     Text {
