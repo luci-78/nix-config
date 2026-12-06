@@ -1,7 +1,8 @@
 import Quickshell
 import QtQuick
-import qs.bar.time
 import qs.bar.battery
+import qs.bar.internet
+import qs.bar.time
 import qs.util
 
 PanelWindow {
@@ -22,7 +23,9 @@ PanelWindow {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         spacing: 3
+        padding: 3
 
         Battery {}
+        Internet {}
     }
 }

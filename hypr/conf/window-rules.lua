@@ -19,3 +19,10 @@ hl.window_rule {
     float = true,
     center = true,
 }
+
+hl.window_rule {
+    name = "nmtui",
+    match = { class = "^nmtui$" },
+    float = true,
+    center = true,
+}
