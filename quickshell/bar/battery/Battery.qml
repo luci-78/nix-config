@@ -1,6 +1,7 @@
 import Quickshell.Io
 import QtQuick
 import qs.util
+import qs.util.shadows
 
 Row {
     spacing: 2
@@ -27,7 +28,6 @@ Row {
     }
 
     Text {
-        color: Theme.text
         text: `${parent.capacity}%`
         font.pixelSize: 11
         anchors.verticalCenter: parent.verticalCenter
