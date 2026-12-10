@@ -43,9 +43,9 @@ PanelWindow {
         onRawKbdBrightnessChanged: statusPopup.show("kbdBrightness")
 
         readonly property PwNode sink: Pipewire.defaultAudioSink
-        property real volume: sink.audio.volume
+        property real volume: sink?.audio?.volume ?? 0
         Behavior on volume { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
-        property bool muted: sink.audio.muted
+        property bool muted: sink?.audio?.muted ?? false
         onVolumeChanged: statusPopup.show("volume")
         onMutedChanged: statusPopup.show("volume")
     }

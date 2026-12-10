@@ -31,6 +31,9 @@ Item {
     Shape {
         preferredRendererType: Shape.CurveRenderer
         visible: muted
-        ConfiguredShapePath { svgPath: "M15,9 L21,15 M21,9 L15,15" }
+        ConfiguredShapePath {
+            svgPath: "M15,9 L21,15 M21,9 L15,15"
+            strokeColor: Theme.red
+        }
     }
 }
