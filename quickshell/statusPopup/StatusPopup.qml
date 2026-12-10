@@ -86,12 +86,13 @@ PanelWindow {
         border.width: 1
 
         Item {
+            id: statusIcon
             implicitWidth: parent.height * 0.85
             implicitHeight: parent.height * 0.85
             anchors {
                 verticalCenter: parent.verticalCenter
                 left: parent.left
-                margins: 4
+                margins: Theme.padding
             }
             Volume {
                 visible: statusPopup.focused == "volume"
@@ -114,9 +115,11 @@ PanelWindow {
         Rectangle {
             id: mainBar
             anchors {
-                fill: parent
+                top: parent.top
+                bottom: parent.bottom
+                right: parent.right
+                left: statusIcon.right
                 margins: 12
-                leftMargin: parent.height * 0.85 + 12
             }
             color: Theme.overlay0
             Rectangle {

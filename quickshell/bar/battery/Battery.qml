@@ -5,7 +5,6 @@ import qs.util.shadows
 
 Row {
     spacing: 2
-    padding: 3
 
     property int capacity
     property string status
@@ -34,12 +33,12 @@ Row {
     }
     PlugIcon {
         anchors.verticalCenter: parent.verticalCenter
-        width: 16; height: 16
+        width: Theme.barHeight; height: Theme.barHeight
         visible: parent.status != "Discharging"
     }
     BatIcon {
         anchors.verticalCenter: parent.verticalCenter
-        width: 16; height: 16
+        width: Theme.barHeight; height: Theme.barHeight
         capacity: parent.capacity
         charging: parent.status == "Charging"
     }

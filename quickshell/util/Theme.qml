@@ -2,6 +2,9 @@ pragma Singleton
 import QtQuick
 
 QtObject {
+    readonly property int padding: 4
+    readonly property int barHeight: 16
+
     readonly property color rosewater: "#f5e0dc"
     readonly property color flamingo:  "#f2cdcd"
     readonly property color pink:      "#f5c2e7"

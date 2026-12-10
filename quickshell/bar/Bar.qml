@@ -12,8 +12,8 @@ PanelWindow {
         right: true
     }
 
-    color: Theme.crust;
-    implicitHeight: 16
+    color: Theme.crust
+    implicitHeight: Theme.barHeight
 
     Time {
         anchors.centerIn: parent
@@ -22,8 +22,8 @@ PanelWindow {
     Row {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 3
-        padding: 3
+        spacing: Theme.padding
+        padding: Theme.padding
 
         Battery {}
         Internet {}

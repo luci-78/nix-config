@@ -5,7 +5,7 @@ import QtQuick
 import qs.util
 
 Item {
-    width: 16; height: 16
+    width: Theme.barHeight; height: Theme.barHeight
     anchors.verticalCenter: parent.verticalCenter
 
     MouseArea {
