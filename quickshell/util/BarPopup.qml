@@ -7,7 +7,6 @@ PopupWindow {
     required property var xAnchor
     onVisibleChanged: anchor.rect.x = bar.itemPosition(xAnchor).x + xAnchor.width / 2 - width / 2
     grabFocus: true
-    Keys.onEscapePressed: visible = false
     function open() {
         visible = true
         scope.forceActiveFocus()

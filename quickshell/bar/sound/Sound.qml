@@ -26,10 +26,9 @@ Item {
         Behavior on volume { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
         property bool muted: sink?.audio?.muted ?? false
     }
-    PwObjectTracker { objects: [ defaultSink.sink] }
     ScriptModel {
         id: streamModel
-        values: Pipewire.nodes.values.filter(n => n.isStream && n.audio)
+        values: [ defaultSink.sink, ...Pipewire.nodes.values.filter(n => n.isStream && n.audio)]
     }
     PwObjectTracker { objects: streamModel.values }
 
