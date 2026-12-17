@@ -27,6 +27,10 @@
       url = "github:hyprwm/hyprscreenshot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixcord = {
+      url = "github:4evy/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: { nixosConfigurations = import ./nix/nixos-configurations.nix { inherit inputs; }; };

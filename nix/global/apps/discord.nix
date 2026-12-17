@@ -1,17 +1,15 @@
-{ pkgs, baseVars, ... }:
+{ inputs, baseVars, ... }:
 
 {
-  environment.systemPackages = [ (
-    (pkgs.discord.override (old: {
-      withEquicord = true;
-      withTTS = false;
-      enableAutoscroll = true;
-      useFHSEnv = false;
-    })).overrideAttrs (old: {
-      # force use of impure equicord install's patcher to get faster updates
-      postInstall = (old.postInstall or "") + ''
-        echo 'require ("/home/${baseVars.username}/misc/equicord/dist/desktop/patcher.js")' > $out/opt/Discord/resources/app.asar/index.js
-      '';
-    })
-  ) ];
+  imports = [ inputs.nixcord.nixosModules.nixcord ];
+
+  programs.nixcord = {
+    enable = true;
+    user = baseVars.username;
+    discord.enable = false;
+    discord.phoenix = {
+      enable = true;
+      sunbird.enable = true;
+    };
+  };
 }
