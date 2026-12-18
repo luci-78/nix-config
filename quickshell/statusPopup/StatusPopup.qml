@@ -2,19 +2,23 @@ import Quickshell
 import QtQuick
 import Quickshell.Io
 import Quickshell.Services.Pipewire
+import Quickshell.Wayland
 import qs.util
 
 PanelWindow {
     id: statusPopup
     implicitWidth: 256
     implicitHeight: 32
-    mask: Region {} // focus should never be given to this panel
+
+    mask: Region {}
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
     anchors.bottom: true
     margins.bottom: Math.round(screen.height * (1 / 3) - implicitHeight / 2)
     exclusionMode: ExclusionMode.Ignore
 
-    visible: true
+    visible: false
     property string focused: "volume"
 
     function show(newFocus: string) {
