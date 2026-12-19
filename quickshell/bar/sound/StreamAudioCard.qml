@@ -24,7 +24,7 @@ Rectangle {
                 anchors.right: volumeText.left
                 elide: Text.ElideRight
                 clip: true
-                text: sink.description ?? sink.name
+                text: sink.description || sink.name
                 font.pointSize: 10
             }
             Text {
