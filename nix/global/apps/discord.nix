@@ -22,12 +22,6 @@
         enable = true;
         installPackage = false; # so I can wrap it first (see home.packages above)
         clientMod = "sunbird";
-        sunbird.userPlugins = {
-          quick-reply = pkgs.fetchurl {
-            url = "https://github.com/verstummter/quick-reply/raw/f602fb3ef20a5c2a84b445604b1a2adf9d5f8370/quick-reply.wasm";
-            hash = "sha256-bchv+41qNC9SC9HO9ObScyehpOi5kR0zwBdcL1xiThc=";
-          };
-        };
       };
       config.plugins.sunbird = {
         desktop-themes = {
@@ -44,16 +38,19 @@
         };
       } // lib.genAttrs ([
         # keep-sorted start
+        "better-youtube-embeds"
         "clear-urls"
         "disable-call-idle"
         "fakenitro"
         "favorite-anything"
+        "magnet-links"
         "message-logger"
         "no-ads"
         "no-f1"
         "no-telemetry"
         "reverse-image-search"
         "spotify-tweaks"
+        "unindent"
         # keep-sorted end
       ]) (name: { enable = true; });
     };
