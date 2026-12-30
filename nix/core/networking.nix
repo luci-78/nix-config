@@ -2,7 +2,10 @@
 
 {
   networking = {
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      wifi.backend = "iwd";
+    };
     hostName = hostVars.hostname;
   };
   users.users.${baseVars.username}.extraGroups = [ "networkmanager" ];
