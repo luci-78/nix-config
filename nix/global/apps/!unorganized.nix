@@ -2,10 +2,12 @@
 
 {
   environment.systemPackages = with pkgs; [
-    (nur.repos.Ev357.helium.override { enableWideVine = true; })
-    zed-editor
-    syncplay
-    obs-studio
+    # keep-sorted start
     (godsvg.override { enableWayland = true; })
+    (nur.repos.Ev357.helium.override { enableWideVine = true; })
+    obs-studio
+    syncplay
+    zed-editor
+    # keep-sorted end
   ];
 }

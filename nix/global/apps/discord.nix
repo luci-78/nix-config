@@ -4,6 +4,7 @@
   hm = { config, ... }: {
     imports = [ inputs.nixcord.homeModules.nixcord ];
 
+    # some weird media encoding bug with graphics acceleration on modern intel cpus
     home.packages = [(pkgs.symlinkJoin {
       name = "discord-phoenix-graphics-fix";
       paths = [ config.programs.nixcord.finalPackage.phoenix ];
@@ -19,7 +20,7 @@
       user = baseVars.username;
       discord.phoenix = {
         enable = true;
-        installPackage = false;
+        installPackage = false; # so I can wrap it first (see home.packages above)
         clientMod = "sunbird";
         sunbird.userPlugins = {
           quick-reply = pkgs.fetchurl {
@@ -42,10 +43,18 @@
           '';
         };
       } // lib.genAttrs ([
-        "clear-urls" "disable-call-idle" "fakenitro"
-        "favorite-anything" "message-logger" "no-ads"
-        "no-f1" "no-telemetry" "reverse-image-search"
-        "quick-reply"
+        # keep-sorted start
+        "clear-urls"
+        "disable-call-idle"
+        "fakenitro"
+        "favorite-anything"
+        "message-logger"
+        "no-ads"
+        "no-f1"
+        "no-telemetry"
+        "reverse-image-search"
+        "spotify-tweaks"
+        # keep-sorted end
       ]) (name: { enable = true; });
     };
   };

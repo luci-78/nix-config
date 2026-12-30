@@ -2,8 +2,12 @@
 
 {
   environment.systemPackages = with pkgs; [
+    # keep-sorted start
+    deno
+    keep-sorted
     lazygit
-    pnpm
     nodejs
+    pnpm
+    # keep-sorted end
   ];
 }
